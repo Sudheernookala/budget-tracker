@@ -2,16 +2,17 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { BudgetStore } from './core/budget.store';
 import { monthLabel } from './core/models';
 import { ToastService } from './core/toast.service';
+import { AboutPage } from './pages/about-page';
 import { BudgetPage } from './pages/budget-page';
 import { LogPage } from './pages/log-page';
 import { SummaryPage } from './pages/summary-page';
 import { ExpenseEditor } from './shared/expense-editor';
 
-type Tab = 'budget' | 'summary' | 'log';
+type Tab = 'budget' | 'summary' | 'log' | 'about';
 
 @Component({
   selector: 'app-root',
-  imports: [BudgetPage, SummaryPage, LogPage, ExpenseEditor],
+  imports: [BudgetPage, SummaryPage, LogPage, AboutPage, ExpenseEditor],
   template: `
     <header class="header">
       <div class="header-top">
@@ -30,6 +31,7 @@ type Tab = 'budget' | 'summary' | 'log';
         @case ('budget') { <app-budget-page class="page" /> }
         @case ('log') { <app-log-page class="page" /> }
         @case ('summary') { <app-summary-page class="page" /> }
+        @case ('about') { <app-about-page class="page" /> }
       }
     </main>
 
@@ -57,5 +59,6 @@ export class App {
     { id: 'budget', icon: '⚙️', label: 'Budget' },
     { id: 'log', icon: '🧾', label: 'Log' },
     { id: 'summary', icon: '📈', label: 'Summary' },
+    { id: 'about', icon: 'ℹ️', label: 'About' },
   ];
 }

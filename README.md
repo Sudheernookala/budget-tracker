@@ -19,6 +19,7 @@ A simple monthly budget app built for your phone. Set a budget, log what you spe
 - **Edit or delete expenses:** fix a wrong amount, date, category or note at any time, in any month.
 - **Summary with drill-down:** see a pie chart and a bar for each category. Tap a category to see every expense in it.
 - **Warnings:** the app tells you when you reach 85% of your budget, and when you go over it.
+- **Built-in guide:** the ℹ️ **About** tab explains every feature in simple steps, with answers to common questions.
 - **Export:** download the month as a PDF, or copy it as text to share.
 - **Past months:** use the ← arrow to go back to an earlier month. You can add, edit or delete its expenses. Its budget stays locked.
 
