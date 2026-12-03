@@ -562,3 +562,10 @@ button.cat-bar.selected { background: #f3f6fb; }
 .dot-amber { color: #d97706; font-weight: 700; }
 .dot-red { color: #dc2626; font-weight: 700; }
 .about-footer { font-size: 0.72rem; color: #94a3b8; text-align: center; padding: 4px 0 10px; }
+.currency-note { font-size: 0.72rem; color: var(--gray); margin-top: 8px; line-height: 1.4; }
+/* Long amounts (e.g. ₹12,34,56,789.00): keep each number on one line and let the
+   Budget block drop below Total Spent when both don't fit side by side. */
+.summary-top { flex-wrap: wrap; gap: 8px 12px; }
+.summary-top > div:last-child { margin-left: auto; }
+.sh-value { font-size: clamp(1.3rem, 6.5vw, 1.7rem); white-space: nowrap; }
+.sh-sub, .sh-remaining { white-space: nowrap; }

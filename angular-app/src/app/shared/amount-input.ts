@@ -1,6 +1,7 @@
-import { Component, ElementRef, computed, input, model, viewChild } from '@angular/core';
+import { Component, ElementRef, computed, inject, input, model, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { evalAmount, isCalculation } from '../core/amount-expr';
+import { CurrencyService } from '../core/currency.service';
 
 /**
  * Amount field that accepts calculations like "2.03+3.56".
@@ -21,11 +22,12 @@ import { evalAmount, isCalculation } from '../core/amount-expr';
     @if (invalid()) {
       <div class="amount-hint err">Use numbers with + or − only</div>
     } @else if (showResult()) {
-      <div class="amount-hint">= €{{ result()!.toFixed(2) }}</div>
+      <div class="amount-hint">= {{ cur.format(result()!) }}</div>
     }
   `,
 })
 export class AmountInput {
+  protected readonly cur = inject(CurrencyService);
   readonly value = model('');
   readonly disabled = input(false);
   readonly inputId = input('amount');

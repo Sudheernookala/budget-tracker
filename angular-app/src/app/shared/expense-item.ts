@@ -1,5 +1,6 @@
 import { Component, computed, inject, input, output } from '@angular/core';
 import { BudgetStore } from '../core/budget.store';
+import { CurrencyService } from '../core/currency.service';
 import { Expense } from '../core/models';
 
 @Component({
@@ -18,7 +19,7 @@ import { Expense } from '../core/models';
         </div>
       </div>
       <div class="exp-right">
-        <div class="exp-amt">€{{ expense().amount.toFixed(2) }}</div>
+        <div class="exp-amt">{{ cur.format(expense().amount) }}</div>
         @if (editable()) {
           <button class="btn-edit-sm" (click)="edit.emit(expense())">✏️ Edit</button>
         }
@@ -31,5 +32,6 @@ export class ExpenseItem {
   readonly editable = input(false);
   readonly edit = output<Expense>();
   private readonly store = inject(BudgetStore);
+  protected readonly cur = inject(CurrencyService);
   protected readonly cat = computed(() => this.store.catInfo(this.expense().cat));
 }

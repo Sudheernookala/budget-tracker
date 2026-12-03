@@ -1,5 +1,6 @@
 import { Component, ElementRef, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { BudgetStore } from '../core/budget.store';
+import { CurrencyService } from '../core/currency.service';
 import { Category } from '../core/models';
 import { ExpenseItem } from '../shared/expense-item';
 import { ExpenseEditorService } from '../shared/expense-editor';
@@ -12,11 +13,11 @@ import { ExpenseEditorService } from '../shared/expense-editor';
       <div class="summary-top">
         <div>
           <div class="sh-label">Total Spent</div>
-          <div class="sh-value">€{{ t().total.toFixed(2) }}</div>
+          <div class="sh-value">{{ cur.format(t().total) }}</div>
         </div>
         <div style="text-align:right">
           <div class="sh-label">Budget</div>
-          <div class="sh-sub">€{{ t().budget.toFixed(2) }}</div>
+          <div class="sh-sub">{{ cur.format(t().budget) }}</div>
           <div class="sh-remaining">{{ remainingText() }}</div>
         </div>
       </div>
@@ -62,7 +63,7 @@ import { ExpenseEditorService } from '../shared/expense-editor';
                 @if (isOver(c.name)) { <span class="over-pill">OVER</span> }
               </div>
               <div class="cat-bar-amt">
-                €{{ spent(c.name).toFixed(2) }}@if (limit(c.name) > 0) { / €{{ limit(c.name).toFixed(2) }}}
+                {{ cur.format(spent(c.name)) }}@if (limit(c.name) > 0) { / {{ cur.format(limit(c.name)) }}}
                 <span class="chev">{{ selected() === c.name ? '▾' : '›' }}</span>
               </div>
             </div>
@@ -79,9 +80,9 @@ import { ExpenseEditorService } from '../shared/expense-editor';
               }
               @if (selectedExpenses().length) {
                 <div class="cat-detail-total">
-                  {{ selectedExpenses().length }} expense{{ selectedExpenses().length === 1 ? '' : 's' }} · €{{ spent(c.name).toFixed(2) }}
+                  {{ selectedExpenses().length }} expense{{ selectedExpenses().length === 1 ? '' : 's' }} · {{ cur.format(spent(c.name)) }}
                   @if (limit(c.name) > 0) {
-                    · {{ limit(c.name) - spent(c.name) >= 0 ? '€' + (limit(c.name) - spent(c.name)).toFixed(2) + ' left' : '€' + (spent(c.name) - limit(c.name)).toFixed(2) + ' over' }}
+                    · {{ limit(c.name) - spent(c.name) >= 0 ? cur.format(limit(c.name) - spent(c.name)) + ' left' : cur.format(spent(c.name) - limit(c.name)) + ' over' }}
                   }
                 </div>
               }
@@ -97,6 +98,7 @@ import { ExpenseEditorService } from '../shared/expense-editor';
 export class SummaryPage {
   protected readonly store = inject(BudgetStore);
   protected readonly editor = inject(ExpenseEditorService);
+  protected readonly cur = inject(CurrencyService);
   private readonly pie = viewChild.required<ElementRef<HTMLCanvasElement>>('pie');
 
   protected readonly t = this.store.totals;
@@ -117,7 +119,7 @@ export class SummaryPage {
     const { total, budget } = this.t();
     if (budget <= 0) return '';
     const rem = budget - total;
-    return rem >= 0 ? `€${rem.toFixed(2)} left` : `€${Math.abs(rem).toFixed(2)} over`;
+    return rem >= 0 ? `${this.cur.format(rem)} left` : `${this.cur.format(Math.abs(rem))} over`;
   });
 
   protected readonly progColor = computed(() => {
@@ -127,10 +129,10 @@ export class SummaryPage {
 
   protected readonly alert = computed(() => {
     const { total, budget } = this.t();
-    if (budget > 0 && total > budget) return { cls: 'alert-danger', icon: '⚠️', msg: `Over budget by €${(total - budget).toFixed(2)}!` };
+    if (budget > 0 && total > budget) return { cls: 'alert-danger', icon: '⚠️', msg: `Over budget by ${this.cur.format(total - budget)}!` };
     if (budget > 0 && total >= budget * 0.85)
       return { cls: 'alert-warn', icon: '⚡', msg: `${Math.round((total / budget) * 100)}% of budget used — watch out!` };
-    if (total > 0 && budget > 0) return { cls: 'alert-ok', icon: '✅', msg: `On track! €${(budget - total).toFixed(2)} remaining.` };
+    if (total > 0 && budget > 0) return { cls: 'alert-ok', icon: '✅', msg: `On track! ${this.cur.format(budget - total)} remaining.` };
     return null;
   });
 
@@ -194,7 +196,7 @@ export class SummaryPage {
     ctx.beginPath(); ctx.arc(cx, cy, r * 0.52, 0, Math.PI * 2);
     ctx.fillStyle = '#fff'; ctx.fill();
     ctx.fillStyle = '#1a2340'; ctx.font = 'bold 11px Segoe UI, sans-serif';
-    ctx.textAlign = 'center'; ctx.fillText(`€${total.toFixed(0)}`, cx, cy - 3);
+    ctx.textAlign = 'center'; ctx.fillText(this.cur.formatWhole(total), cx, cy - 3);
     ctx.fillStyle = '#94a3b8'; ctx.font = '9px Segoe UI, sans-serif'; ctx.fillText('total', cx, cy + 10);
   }
 }

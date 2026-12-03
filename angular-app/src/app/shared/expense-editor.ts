@@ -4,6 +4,7 @@ import { BudgetStore } from '../core/budget.store';
 import { evalAmount, isCalculation } from '../core/amount-expr';
 import { Expense, lastDayOfMonth } from '../core/models';
 import { ToastService } from '../core/toast.service';
+import { CurrencyService } from '../core/currency.service';
 import { AmountInput } from './amount-input';
 
 /** Lets any page open the edit sheet for an expense. */
@@ -42,7 +43,7 @@ export class ExpenseEditorService {
           </select>
         </div>
         <div class="form-row">
-          <label class="form-label" for="edAmount">Amount (€)</label>
+          <label class="form-label" for="edAmount">Amount ({{ cur.symbol() }})</label>
           <app-amount-input inputId="edAmount" [(value)]="amountText" />
         </div>
         <div class="form-row">
@@ -63,6 +64,7 @@ export class ExpenseEditor {
   protected readonly editor = inject(ExpenseEditorService);
   protected readonly store = inject(BudgetStore);
   private readonly toast = inject(ToastService);
+  protected readonly cur = inject(CurrencyService);
 
   protected readonly date = signal('');
   protected readonly cat = signal('');
@@ -109,7 +111,7 @@ export class ExpenseEditor {
   }
 
   remove(e: Expense): void {
-    if (!confirm(`Delete this €${e.amount.toFixed(2)} ${e.cat} expense?`)) return;
+    if (!confirm(`Delete this ${this.cur.format(e.amount)} ${e.cat} expense?`)) return;
     this.store.deleteExpense(e.id);
     this.editor.close();
     this.toast.show('Deleted');

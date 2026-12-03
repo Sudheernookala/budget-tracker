@@ -4,6 +4,7 @@ import { BudgetStore } from '../core/budget.store';
 import { evalAmount, isCalculation } from '../core/amount-expr';
 import { DEFAULT_CATS, lastDayOfMonth, localDate, monthLabel } from '../core/models';
 import { ToastService } from '../core/toast.service';
+import { CurrencyService } from '../core/currency.service';
 import { copyText, exportPdf } from '../core/export';
 import { AmountInput } from '../shared/amount-input';
 import { ExpenseItem } from '../shared/expense-item';
@@ -33,7 +34,7 @@ import { ExpenseEditorService } from '../shared/expense-editor';
           </select>
         </div>
         <div class="form-row">
-          <label class="form-label" for="expAmount">Amount (€)</label>
+          <label class="form-label" for="expAmount">Amount ({{ cur.symbol() }})</label>
           <app-amount-input inputId="expAmount" [(value)]="amountText" />
         </div>
         <div class="form-row">
@@ -71,6 +72,7 @@ export class LogPage {
   protected readonly store = inject(BudgetStore);
   protected readonly editor = inject(ExpenseEditorService);
   private readonly toast = inject(ToastService);
+  protected readonly cur = inject(CurrencyService);
 
   protected readonly date = signal(localDate());
   protected readonly cat = signal(DEFAULT_CATS[0].name);
@@ -109,12 +111,12 @@ export class LogPage {
     });
     this.amountText.set('');
     this.note.set('');
-    this.toast.show(`Expense added ✓ €${amount.toFixed(2)}`);
+    this.toast.show(`Expense added ✓ ${this.cur.format(amount)}`);
   }
 
   protected async pdf(): Promise<void> {
     try {
-      await exportPdf(this.store);
+      await exportPdf(this.store, this.cur);
     } catch {
       this.toast.show('PDF export failed', 'err');
     }
@@ -122,7 +124,7 @@ export class LogPage {
 
   protected async copy(): Promise<void> {
     try {
-      await copyText(this.store);
+      await copyText(this.store, this.cur);
       this.toast.show('Copied ✓');
     } catch {
       this.toast.show('Copy failed', 'err');

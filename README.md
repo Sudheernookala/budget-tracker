@@ -14,7 +14,8 @@ A simple monthly budget app built for your phone. Set a budget, log what you spe
 
 - **Monthly budget:** set a total budget and a limit for each category.
 - **Budgets carry over:** next month uses this month's budget automatically. You don't have to enter it again.
-- **Calculator in the amount box:** type `2.03+3.56` and it saves **€5.59**. Plus and minus both work.
+- **Calculator in the amount box:** type `2.03+3.56` and it saves **5.59**. Plus and minus both work.
+- **Your currency:** ₹, €, $, £ and 36 more. The app picks your phone's currency automatically, and you can change it on the Budget tab.
 - **Your own categories:** add categories like "Kids" or "Gym", with an emoji of your choice.
 - **Edit or delete expenses:** fix a wrong amount, date, category or note at any time, in any month.
 - **Summary with drill-down:** see a pie chart and a bar for each category. Tap a category to see every expense in it.
@@ -48,11 +49,11 @@ To stop using a category you added, tap its **✕** on the Budget tab. It disapp
 1. Check the **date** (today is filled in for you).
 2. Pick a **category**.
 3. Enter the **amount**. You can do a quick sum:
-   - `12.50` → €12.50
-   - `2.03+3.56` → €5.59
-   - `45.20-5` → €40.20 (for example, a coupon)
+   - `12.50` → 12.50
+   - `2.03+3.56` → 5.59
+   - `45.20-5` → 40.20 (for example, a coupon)
    - Use the **+** and **−** buttons next to the box, because phone number keypads don't have them.
-   - The result is shown under the box (for example, **= €5.59**) before you save.
+   - The result is shown under the box (for example, **= ₹5.59** or **= €5.59**) before you save.
 4. Add a **note** if you like, then tap **+ Add Expense**.
 
 ### 5. Edit or delete an expense
@@ -74,7 +75,7 @@ On the Log tab, tap **⬇ PDF** to download the month, or **📋 Copy** to copy 
 - **Clearing your browser data, or uninstalling the browser, deletes your budget and expenses.** Export a PDF regularly if the history matters to you.
 - **Forgot to log something last month?** Tap ← to go to that month, then add it on the Log tab. The date is limited to that month.
 - **Past budgets are locked.** You can change a budget only for the current month.
-- **Amounts are in euros (€).**
+- **Currency:** chosen automatically from your phone's region, and changeable at the bottom of the Budget tab. Changing it only changes the symbol; it does not convert amounts you already entered.
 
 ---
 

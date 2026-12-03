@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { BudgetStore } from '../core/budget.store';
 import { monthLabel } from '../core/models';
 import { ToastService } from '../core/toast.service';
+import { CURRENCIES, CurrencyService } from '../core/currency.service';
 import { AddCategory } from '../shared/add-category';
 
 @Component({
@@ -22,7 +23,7 @@ import { AddCategory } from '../shared/add-category';
     <div class="budget-hero">
       <div class="budget-hero-label">Total Monthly Budget</div>
       <div class="budget-hero-row">
-        <span class="budget-hero-sym">€</span>
+        <span class="budget-hero-sym">{{ cur.symbol() }}</span>
         <input class="budget-hero-input" type="number" inputmode="decimal" min="0" placeholder="0"
                [(ngModel)]="total" [disabled]="store.readOnly()" aria-label="Total monthly budget" />
       </div>
@@ -35,7 +36,7 @@ import { AddCategory } from '../shared/add-category';
           <div class="cat-limit-row">
             <div class="cat-dot" [style.background]="c.color"></div>
             <label class="cat-limit-name" [for]="'cl_' + c.name">{{ c.icon }} {{ c.name }}</label>
-            <input class="cat-limit-input" type="number" inputmode="decimal" min="0" step="0.01" placeholder="€0"
+            <input class="cat-limit-input" type="number" inputmode="decimal" min="0" step="0.01" [placeholder]="cur.symbol() + '0'"
                    [id]="'cl_' + c.name" [ngModel]="catValues()[c.name]" (ngModelChange)="setCat(c.name, $event)"
                    [disabled]="store.readOnly()" />
             @if (store.isCustomCategory(c.name) && !store.readOnly()) {
@@ -53,11 +54,27 @@ import { AddCategory } from '../shared/add-category';
     </div>
 
     <button class="btn btn-primary" (click)="save()" [disabled]="store.readOnly()">💾 Save Budgets</button>
+
+    <div class="card">
+      <div class="card-header">💱 Currency</div>
+      <div class="card-body">
+        <select class="form-input" aria-label="Currency" [value]="cur.code()" (change)="setCurrency($any($event.target).value)">
+          @for (c of currencies; track c.code) {
+            <option [value]="c.code" [selected]="c.code === cur.code()">{{ c.code }} — {{ c.name }}</option>
+          }
+        </select>
+        <div class="currency-note">
+          Used everywhere in the app and in exports. Changing it does not convert amounts you have already entered.
+        </div>
+      </div>
+    </div>
   `,
 })
 export class BudgetPage {
   protected readonly store = inject(BudgetStore);
   private readonly toast = inject(ToastService);
+  protected readonly cur = inject(CurrencyService);
+  protected readonly currencies = CURRENCIES;
 
   protected readonly total = signal<number | null>(null);
   protected readonly catValues = signal<Record<string, number | null>>({});
@@ -95,6 +112,11 @@ export class BudgetPage {
     if (!confirm(`Remove "${name}" from this month onward?\nEarlier months keep it, with their expenses.`)) return;
     const err = this.store.removeCategory(name);
     this.toast.show(err ?? `Removed "${name}" ✓`, err ? 'err' : 'ok');
+  }
+
+  protected setCurrency(code: string): void {
+    this.cur.set(code);
+    this.toast.show(`Currency set to ${code} ✓`);
   }
 
   protected save(): void {

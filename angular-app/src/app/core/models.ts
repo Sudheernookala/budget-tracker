@@ -69,7 +69,3 @@ export function lastDayOfMonth(ym: string): string {
   const [y, m] = ym.split('-').map(Number);
   return `${ym}-${String(new Date(y, m, 0).getDate()).padStart(2, '0')}`;
 }
-
-export function euro(n: number): string {
-  return `€${n.toFixed(2)}`;
-}

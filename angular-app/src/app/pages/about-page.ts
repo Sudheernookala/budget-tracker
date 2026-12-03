@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { CurrencyService } from '../core/currency.service';
 
 /** In-app guide: what the app does and how to use every part of it. */
 @Component({
@@ -31,7 +32,7 @@ import { Component } from '@angular/core';
       <div class="about-text">
         <ul>
           <li><b>Total Monthly Budget</b> is how much you plan to spend in the whole month.</li>
-          <li><b>Category Limits</b> are optional limits per category, for example €300 for Food. Leave a category empty if you don't want a limit.</li>
+          <li><b>Category Limits</b> are optional limits per category, for example {{ cur.formatWhole(300) }} for Food. Leave a category empty if you don't want a limit.</li>
           <li>Tap <b>💾 Save Budgets</b> to keep your changes. Nothing is saved until you tap it.</li>
           <li><b>Budgets carry over.</b> A new month uses the latest budget you saved, so you never type it twice. A blue note says <i>"Budget carried over from …"</i>. To change it, edit the numbers and save; the new budget applies from this month on.</li>
           <li>Budgets of <b>past months are locked</b>, so your history stays as it was.</li>
@@ -64,13 +65,13 @@ import { Component } from '@angular/core';
         <ul>
           <li>You can add and subtract while you type:
             <div class="about-examples">
-              <span><code>12.50</code> → €12.50</span>
-              <span><code>2.03+3.56</code> → €5.59</span>
-              <span><code>45.20-5</code> → €40.20</span>
+              <span><code>12.50</code> → {{ cur.format(12.5) }}</span>
+              <span><code>2.03+3.56</code> → {{ cur.format(5.59) }}</span>
+              <span><code>45.20-5</code> → {{ cur.format(40.2) }}</span>
             </div>
           </li>
           <li>Phone number keypads have no + or − key, so use the <b>+</b> and <b>−</b> buttons next to the box.</li>
-          <li>The result shows under the box (for example <b>= €5.59</b>) before you save. A comma also works as a decimal point (<code>3,50</code>).</li>
+          <li>The result shows under the box (for example <b>= {{ cur.format(5.59) }}</b>) before you save. A comma also works as a decimal point (<code>3,50</code>).</li>
           <li>What you typed is kept next to the expense (for example "· 2.03+3.56"), so you can see how the amount was made up.</li>
         </ul>
       </div>
@@ -124,6 +125,19 @@ import { Component } from '@angular/core';
     </details>
 
     <details class="card about-section">
+      <summary>💱 Currency</summary>
+      <div class="about-text">
+        <ul>
+          <li>The app picks the currency of your phone's region the first time you open it, for example ₹ in India, € in Germany or $ in the US.</li>
+          <li>To change it, go to the Budget tab and choose from the <b>💱 Currency</b> list at the bottom. It's used on every screen and in the PDF and copied text.</li>
+          <li>Amounts are shown in your phone's number style, for example ₹1,23,456.00 in India or 1.234,56 € in Germany.</li>
+          <li><b>Changing the currency does not convert amounts.</b> 500 stays 500, only the symbol changes. Pick your currency before you start.</li>
+          <li>In the PDF, currencies whose symbol the PDF can't draw are shown by their code, for example <code>INR 1,234.00</code>.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="card about-section">
       <summary>📱 Install on your phone</summary>
       <div class="about-text">
         <ul>
@@ -161,7 +175,8 @@ import { Component } from '@angular/core';
       </div>
     </details>
 
-    <div class="about-footer">Amounts are in euros (€).</div>
   `,
 })
-export class AboutPage {}
+export class AboutPage {
+  protected readonly cur = inject(CurrencyService);
+}
