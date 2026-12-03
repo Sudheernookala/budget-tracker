@@ -1,4 +1,4 @@
-import { Component, effect, inject, signal } from '@angular/core';
+import { Component, ElementRef, effect, inject, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { BudgetStore } from '../core/budget.store';
 import { monthLabel } from '../core/models';
@@ -21,12 +21,17 @@ import { AddCategory } from '../shared/add-category';
     }
 
     <div class="budget-hero">
-      <div class="budget-hero-label">Total Monthly Budget</div>
+      <div class="budget-hero-label">Total Monthly Budget <span class="required">*</span></div>
       <div class="budget-hero-row">
         <span class="budget-hero-sym">{{ cur.symbol() }}</span>
-        <input class="budget-hero-input" type="number" inputmode="decimal" min="0" placeholder="0"
-               [(ngModel)]="total" [disabled]="store.readOnly()" aria-label="Total monthly budget" />
+        <input #totalBox class="budget-hero-input" type="number" inputmode="decimal" min="0" placeholder="0"
+               [ngModel]="total()" (ngModelChange)="total.set($event); totalError.set('')"
+               [class.invalid]="totalError()" [attr.aria-invalid]="!!totalError()"
+               [disabled]="store.readOnly()" aria-label="Total monthly budget" aria-describedby="totalError" />
       </div>
+      @if (totalError()) {
+        <div class="budget-hero-error" id="totalError" role="alert">⚠️ {{ totalError() }}</div>
+      }
     </div>
 
     <div class="card">
@@ -77,6 +82,8 @@ export class BudgetPage {
   protected readonly currencies = CURRENCIES;
 
   protected readonly total = signal<number | null>(null);
+  protected readonly totalError = signal('');
+  private readonly totalBox = viewChild<ElementRef<HTMLInputElement>>('totalBox');
   protected readonly catValues = signal<Record<string, number | null>>({});
 
   constructor() {
@@ -92,6 +99,7 @@ export class BudgetPage {
       if (sig !== lastSig) {
         lastSig = sig;
         this.total.set(totalBudget || null);
+        this.totalError.set('');
         this.catValues.set(vals);
       } else {
         this.catValues.update((typed) => ({ ...vals, ...typed }));
@@ -120,9 +128,18 @@ export class BudgetPage {
   }
 
   protected save(): void {
+    // The total budget is required and must be more than 0.
+    const raw = this.total();
+    const totalBudget = Number(raw);
+    if (raw === null || String(raw).trim() === '' || !Number.isFinite(totalBudget) || totalBudget <= 0) {
+      this.totalError.set('Enter a total monthly budget greater than 0.');
+      this.toast.show('Total monthly budget is required', 'err');
+      this.totalBox()?.nativeElement.focus();
+      return;
+    }
     const catBudgets: Record<string, number> = {};
     this.store.categories().forEach((c) => (catBudgets[c.name] = Math.max(0, Number(this.catValues()[c.name]) || 0)));
-    this.store.saveBudget({ totalBudget: Math.max(0, Number(this.total()) || 0), catBudgets });
+    this.store.saveBudget({ totalBudget, catBudgets });
     this.toast.show('Budgets saved ✓');
   }
 }

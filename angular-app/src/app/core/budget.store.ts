@@ -172,6 +172,7 @@ export class BudgetStore {
   // ── Mutations ─────────────────────────────────────────────────────────────
   saveBudget(budget: Budget): void {
     if (this.readOnly()) return; // past budgets stay as they were
+    if (!(budget.totalBudget > 0)) return; // a total budget is required
     this.updateMonth((m) => ({ ...m, totalBudget: budget.totalBudget, catBudgets: withAllCats(this.categories(), budget.catBudgets), budgetSet: true }));
   }
 

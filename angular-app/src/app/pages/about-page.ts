@@ -31,7 +31,7 @@ import { CurrencyService } from '../core/currency.service';
       <summary>⚙️ Budget tab</summary>
       <div class="about-text">
         <ul>
-          <li><b>Total Monthly Budget</b> is how much you plan to spend in the whole month.</li>
+          <li><b>Total Monthly Budget</b> is how much you plan to spend in the whole month. It is <b>required</b> and must be more than 0; the app won't save your budgets without it.</li>
           <li><b>Category Limits</b> are optional limits per category, for example {{ cur.formatWhole(300) }} for Food. Leave a category empty if you don't want a limit.</li>
           <li>Tap <b>💾 Save Budgets</b> to keep your changes. Nothing is saved until you tap it.</li>
           <li><b>Budgets carry over.</b> A new month uses the latest budget you saved, so you never type it twice. A blue note says <i>"Budget carried over from …"</i>. To change it, edit the numbers and save; the new budget applies from this month on.</li>
@@ -168,6 +168,8 @@ import { CurrencyService } from '../core/currency.service';
         <p>Only numbers, <code>+</code>, <code>−</code> and a decimal point or comma are allowed. Remove any other character, or a + or − at the end.</p>
         <p class="about-q">I can't remove a category.</p>
         <p>This month has expenses in it. Edit them to another category, or delete them, then tap ✕ again.</p>
+        <p class="about-q">Save Budgets says "Total monthly budget is required".</p>
+        <p>Enter a total monthly budget greater than 0 at the top of the Budget tab, then save again.</p>
         <p class="about-q">I can't change last month's budget.</p>
         <p>Past budgets are locked on purpose. You can still add, edit and delete their expenses.</p>
         <p class="about-q">My budget changed by itself this month.</p>

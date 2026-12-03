@@ -45,6 +45,16 @@ describe('BudgetStore', () => {
     expect(saved[store.currentKey].expenses[0].amount).toBe(7);
   });
 
+  it('refuses to save a budget without a total above 0', () => {
+    const store = new BudgetStore();
+    store.saveBudget({ totalBudget: 0, catBudgets: { Food: 50 } });
+    expect(store.budgetInfo().source.kind).toBe('none');
+    store.saveBudget({ totalBudget: -5, catBudgets: {} });
+    expect(store.budgetInfo().source.kind).toBe('none');
+    store.saveBudget({ totalBudget: 500, catBudgets: { Food: 50 } });
+    expect(store.totals().budget).toBe(500);
+  });
+
   it('allows expenses in past months but keeps their budget locked', () => {
     const store = new BudgetStore();
     store.changeMonth(-1);

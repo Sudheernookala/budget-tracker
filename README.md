@@ -33,7 +33,7 @@ A simple monthly budget app built for your phone. Set a budget, log what you spe
 - **iPhone (Safari):** open the link → tap **Share** → **Add to Home Screen**.
 
 ### 2. Set your budget (⚙️ Budget tab)
-1. Enter your **Total Monthly Budget**.
+1. Enter your **Total Monthly Budget**. It's required and must be more than 0.
 2. Enter a limit for each category you care about. Leave the rest empty.
 3. Tap **💾 Save Budgets**.
 

@@ -569,3 +569,16 @@ button.cat-bar.selected { background: #f3f6fb; }
 .summary-top > div:last-child { margin-left: auto; }
 .sh-value { font-size: clamp(1.3rem, 6.5vw, 1.7rem); white-space: nowrap; }
 .sh-sub, .sh-remaining { white-space: nowrap; }
+
+/* ── REQUIRED TOTAL BUDGET ── */
+.required { color: #fca5a5; font-weight: 800; }
+.budget-hero-input.invalid { border-color: #fca5a5; background: rgba(239, 68, 68, 0.18); }
+.budget-hero-error {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(220, 38, 38, 0.85);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
